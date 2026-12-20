@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#e9edf0"/>
+  <ellipse cx="400" cy="490" rx="270" ry="45" fill="#c7ccd0"/>
+  <path d="M215 210h370v240H215z" fill="#9a9d9f"/>
+  <path d="M215 210l75-55h370l-75 55z" fill="#b5b7b8"/>
+  <path d="M585 210l75-55v240l-75 55z" fill="#77797b"/>
+  <ellipse cx="310" cy="310" rx="48" ry="72" fill="#e9edf0"/>
+  <ellipse cx="490" cy="310" rx="48" ry="72" fill="#e9edf0"/>
+  <text x="400" y="535" text-anchor="middle" fill="#102d49" font-family="Arial" font-weight="700" font-size="24">MASTERCRETE PRODUCT</text>
+</svg>
