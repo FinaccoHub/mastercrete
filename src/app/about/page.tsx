@@ -1,5 +1,36 @@
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "About Mastercrete", description: "Learn about Mastercrete Ltd and our concrete manufacturing operations in Rwanda." };
+import Link from "next/link";
+import { AboutIdentity } from "@/components/about/AboutIdentity";
+import { CoreValuesSection } from "@/components/about/CoreValuesSection";
+import { MissionSection, VisionSection } from "@/components/about/MissionVision";
+
+export const metadata: Metadata = {
+  title: "Mission, Vision & Core Values",
+  description: "Discover MasterCrete Ltd's purpose, future aspirations and guiding corporate values.",
+};
+
 export default function AboutPage() {
-  return <><section className="bg-[#102D49] px-5 py-20 text-white"><div className="mx-auto max-w-7xl"><p className="text-sm font-bold uppercase tracking-[0.22em] text-slate-300">Company profile</p><h1 className="mt-4 text-5xl font-bold">About Mastercrete</h1></div></section><section className="mx-auto max-w-7xl px-5 py-20 lg:px-8"><div className="grid gap-12 lg:grid-cols-2"><div><p className="section-kicker">Our company</p><h2 className="section-title">Concrete manufacturing for Rwanda</h2><p className="mt-6 leading-8 text-[#66696C]">Mastercrete Ltd manufactures concrete construction products for customers seeking reliable blocks, paving units and road kerbs. Company history, official mission and vision statements are to be confirmed and will replace the placeholders below.</p></div><div className="grid min-h-80 place-items-center bg-[#E9EDF0] text-[#102D49]">Manufacturing photograph to be supplied  </div></div><div className="mt-16 grid gap-6 md:grid-cols-3">{["Mission","Vision","Core values"].map((title)=><div key={title} className="border-t-4 border-[#102D49] bg-[#E9EDF0] p-7"><h2 className="text-xl font-bold text-[#102D49]">{title}</h2><p className="mt-3 text-sm leading-6 text-[#66696C]">Official company information to be confirmed.</p></div>)}</div></section></>;
+  return (
+    <>
+      <section className="bg-[#0B2035] px-5 py-14 text-white lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between">
+          <p className="text-xs font-bold uppercase tracking-[0.24em] text-slate-300">About MasterCrete</p>
+          <p className="hidden text-sm text-slate-300 md:block">Strong Foundations. Clear Purpose. Lasting Values.</p>
+        </div>
+      </section>
+      <AboutIdentity />
+      <MissionSection />
+      <VisionSection />
+      <CoreValuesSection />
+      <section className="bg-[#102D49] text-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-16 md:flex-row md:items-center lg:px-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-slate-300">Work with MasterCrete</p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Build with purpose. Move with confidence.</h2>
+          </div>
+          <Link href="/request-quote" className="shrink-0 bg-white px-6 py-4 text-sm font-bold text-[#102D49]">Request a Quote</Link>
+        </div>
+      </section>
+    </>
+  );
 }

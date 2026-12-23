@@ -24,7 +24,7 @@ export default function ProductsPage() {
         <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((product) => (
             <article key={product.slug} className="border border-slate-200 bg-white">
-              <div className="relative h-64 bg-[#E9EDF0]"><Image src={product.image} alt={`${product.name} — ${product.dimensions}`} fill className="object-contain p-6"/></div>
+              <div className="relative h-64 bg-[#E9EDF0]"><Image src={product.image} alt={`${product.name} — ${product.dimensions}`} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-contain p-6"/></div>
               <div className="p-6"><p className="text-xs font-bold uppercase tracking-wider text-[#66696C]">{product.categoryLabel}</p><h2 className="mt-2 text-xl font-bold text-[#102D49]">{product.name}</h2><p className="mt-3 font-semibold">{product.dimensions}</p>{product.productionMethod && <p className="mt-1 text-sm text-[#66696C]">{product.productionMethod}</p>}<p className="mt-4 text-sm leading-6 text-[#66696C]">{product.description}</p><Link href={`/products/${product.slug}`} className="mt-5 inline-block font-bold text-[#102D49]">View details →</Link></div>
             </article>
           ))}

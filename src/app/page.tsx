@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, Boxes, CheckCircle2, Factory, HardHat, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, CheckCircle2, Factory, HardHat, ShieldCheck } from "lucide-react";
 
 const products = [
-  ["Concrete Hollow Blocks", "Efficient masonry solutions for dependable construction.", "/products"],
-  ["Concrete Solid Blocks", "Robust blocks for strong and durable structures.", "/products"],
-  ["Interlocking Pavers", "Practical paving units for paved surfaces.", "/products"],
-  ["Road Kerbs", "Concrete edging solutions for infrastructure work.", "/products"],
+  ["Concrete Hollow Blocks", "Efficient masonry solutions for dependable construction.", "/images/products/hollow-blocks/hollow-concrete-block.jpg", "/products"],
+  ["Concrete Solid Blocks", "Robust blocks for strong and durable structures.", "/images/products/solid-blocks/solid-concrete-block.jpg", "/products"],
+  ["Interlocking Pavers", "Practical paving units for paved surfaces.", "/images/pavers/gallery/14-paver-reference.jpg", "/products"],
+  ["Road Kerbs", "Concrete edging solutions for infrastructure work.", "/images/products/road-kerbs/manual-road-kerb.jpg", "/products"],
 ] as const;
 
 export default function Home() {
@@ -41,11 +42,17 @@ export default function Home() {
       <section className="bg-[#E9EDF0] py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <p className="section-kicker">Our catalogue</p><h2 className="section-title">Explore Our Products</h2>
-          <div className="mt-12 grid gap-px bg-slate-300 md:grid-cols-2 lg:grid-cols-4">
-            {products.map(([title, copy], index) => (
-              <Link href="/products" key={title} className="group min-h-72 bg-white p-8">
-                <Boxes size={38} className="text-[#102D49]"/><span className="mt-16 block text-xs font-bold text-[#66696C]">0{index + 1}</span>
-                <h3 className="mt-3 text-xl font-bold text-[#102D49]">{title}</h3><p className="mt-3 text-sm leading-6 text-[#66696C]">{copy}</p>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {products.map(([title, copy, image], index) => (
+              <Link href="/products" key={title} className="group overflow-hidden border border-slate-200 bg-white">
+                <div className="relative h-52 overflow-hidden bg-[#E9EDF0]">
+                  <Image src={image} alt={title} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                </div>
+                <div className="p-6">
+                  <span className="block text-xs font-bold text-[#66696C]">0{index + 1}</span>
+                  <h3 className="mt-3 text-xl font-bold text-[#102D49]">{title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#66696C]">{copy}</p>
+                </div>
               </Link>
             ))}
           </div>
